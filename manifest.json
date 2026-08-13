@@ -1,0 +1,10 @@
+{
+  "name": "Weekly Mental Health Planner",
+  "short_name": "Weekly Planner",
+  "description": "Interactive weekly mental health and self-care planner.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5efe6",
+  "theme_color": "#f5efe6",
+  "orientation": "portrait"
+}
