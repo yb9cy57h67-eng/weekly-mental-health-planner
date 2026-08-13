@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5efe6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weekly Planner">
+
+<title>Weekly Mental Health Planner</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f5efe6;
+  color: #3d3225;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button, textarea, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* COVER */
+
+#cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, #e8cdb9 0%, transparent 35%),
+    radial-gradient(circle at 80% 25%, #d9c4aa 0%, transparent 38%),
+    linear-gradient(145deg, #b99b80, #eadbca 50%, #b99b80);
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(61,50,37,.88),
+    rgba(61,50,37,.35) 50%,
+    transparent
+  );
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 500px;
+  padding: 40px 24px 64px;
+  text-align: center;
+  color: white;
+}
+
+.cover-content h1 {
+  margin: 0 0 12px;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  line-height: 1.05;
+}
+
+.cover-content p {
+  margin: 0 0 34px;
+  color: #f0e8dc;
+  font-size: 15px;
+}
+
+.primary-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 28px;
+  background: #c4956a;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+
+/* HEADER */
+
+.hero {
+  padding: 48px 24px 28px;
+  background: linear-gradient(
+    135deg,
+    #e5d3c0,
+    #f7f0e6 55%,
+    #d8c0a8
+  );
+}
+
+.hero-inner {
+  max-width: 560px;
+  margin: auto;
+}
+
+.hero h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 28px;
+}
+
+.hero p {
+  margin: 8px 0 0;
+  color: #8b7355;
+  font-size: 14px;
+}
+
+/* MAIN */
+
+main {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 0 18px 70px;
+}
+
+/* DAYS */
+
+.day-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 14px 0;
+  background: rgba(245,239,230,.95);
+  backdrop-filter: blur(10px);
+}
+
+.day-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.day-tab {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 14px;
+  background: rgba(255,255,255,.65);
+  color: #5c4a3a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.day-tab.active {
+  background: #5c4a3a;
+  color: white;
+}
+
+/* PAGES */
+
+.day-page {
+  display: none;
+}
+
+.day-page.active {
+  display: block;
+  animation: fadeIn .25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CARDS */
+
+.card {
+  margin-bottom: 16px;
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 5px 20px rgba(91,70,45,.05);
+}
+
+.intro {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 14px 4px 8px;
+}
+
+.intro h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.intro p {
+  margin: 6px 0 0;
+  color: #8b7355;
+  font-size: 14px;
+}
+
+.card h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  color: #6b5b4a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  border: 1px solid #e0d5c7;
+  border-radius: 16px;
+  padding: 13px;
+  background: rgba(255,255,255,.65);
+  color: #3d3225;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #c4956a;
+  box-shadow: 0 0 0 3px rgba(196,149,106,.12);
+}
+
+/* MOOD */
+
+.mood-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.mood-btn {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #ede5da;
+  color: #5c4a3a;
+  font-weight: 700;
+}
+
+.mood-btn.active {
+  transform: scale(1.12);
+  background: #c4956a;
+  color: white;
+  box-shadow: 0 0 0 3px rgba(196,149,106,.28);
+}
+
+/* SELF CARE */
+
+.self-care-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.self-care {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 11px;
+  border-radius: 13px;
+  background: #f9f4ed;
+  color: #5c4a3a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.self-care input {
+  width: 17px;
+  height: 17px;
+  accent-color: #c4956a;
+}
+
+.prompt {
+  background: #f0e8dc;
+  border-color: #d4c4b0;
+}
+
+.prompt p {
+  margin: -7px 0 12px;
+  color: #6b5b4a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.save-note {
+  text-align: center;
+  color: #927e68;
+  font-size: 12px;
+  padding: 12px;
+}
+
+@media (max-width: 420px) {
+  .cover-content h1 {
+    font-size: 36px;
+  }
+
+  main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .self-care-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section id="cover">
+  <div class="cover-overlay"></div>
+
+  <div class="cover-content">
+    <h1>Weekly Mental Health Planner</h1>
+
+    <p>
+      Self-Care · Reflection · Emotional Awareness
+    </p>
+
+    <button id="begin-btn" class="primary-btn">
+      Open My Planner
+    </button>
+  </div>
+</section>
+
+
+<div id="planner" class="hidden">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h2>Weekly Mental Health Planner</h2>
+      <p>Self-Care · Reflection · Emotional Awareness</p>
+    </div>
+  </header>
+
+
+  <main>
+
+    <nav class="day-nav">
+
+      <button class="day-tab active" data-day="0">Mon</button>
+      <button class="day-tab" data-day="1">Tue</button>
+      <button class="day-tab" data-day="2">Wed</button>
+      <button class="day-tab" data-day="3">Thu</button>
+      <button class="day-tab" data-day="4">Fri</button>
+      <button class="day-tab" data-day="5">Sat</button>
+      <button class="day-tab" data-day="6">Sun</button>
+
+    </nav>
+
+    <div id="day-pages"></div>
+
+    <div class="save-note">
+      Your entries are saved automatically on this device.
+    </div>
+
+  </main>
+
+</div>
+
+
+<script>
+
+const days = [
+  {
+    title: "Reset & Fresh Start",
+    focus: "Grounding & intention setting",
+    extra: "What do I want from this week?"
+  },
+  {
+    title: "Emotional Awareness",
+    focus: "Noticing feelings without judgment",
+    extra: "What triggered my emotions today?"
+  },
+  {
+    title: "Body & Mind Balance",
+    focus: "Physical + mental harmony",
+    extra: "What does my body need right now?"
+  },
+  {
+    title: "Thought Clarity",
+    focus: "Releasing overthinking",
+    extra: "One stressful thought → rewrite it kindly:"
+  },
+  {
+    title: "Gratitude Focus",
+    focus: "Positivity & appreciation",
+    extra: "What made me smile today?"
+  },
+  {
+    title: "Connection & Support",
+    focus: "Relationships & community",
+    extra: "Who or what supported me this week?"
+  },
+  {
+    title: "Week Reflection",
+    focus: "Integration & gentle rest",
+    extra: "My week in 3 words:"
+  }
+];
+
+const selfCareOptions = [
+  "Rest",
+  "Walk or movement",
+  "Nourishing food",
+  "Warm shower",
+  "Digital break",
+  "Talk to someone"
+];
+
+const STORAGE_KEY = "weeklyMentalHealthPlanner_v1";
+
+let saved = {};
+
+try {
+  saved = JSON.parse(
+    localStorage.getItem(STORAGE_KEY) || "{}"
+  );
+} catch (e) {
+  saved = {};
+}
+
+
+function save(day, field, value) {
+
+  if (!saved[day]) {
+    saved[day] = {};
+  }
+
+  saved[day][field] = value;
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(saved)
+  );
+}
+
+
+function getValue(day, field) {
+  return saved[day]?.[field] || "";
+}
+
+
+const container =
+  document.getElementById("day-pages");
+
+
+days.forEach((day, i) => {
+
+  const page = document.createElement("div");
+
+  page.className =
+    "day-page " + (i === 0 ? "active" : "");
+
+  page.dataset.dayPage = i;
+
+
+  page.innerHTML = `
+
+    <section class="card intro">
+      <h3>${day.title}</h3>
+      <p>${day.focus}</p>
+    </section>
+
+
+    <section class="card">
+
+      <h3>Mood Check-In</h3>
+
+      <div class="mood-grid">
+
+        ${Array.from(
+          {length: 10},
+          (_, m) => {
+
+            const mood = m + 1;
+
+            const active =
+              getValue(i, "mood")
+              === String(mood)
+              ? "active"
+              : "";
+
+            return `
+              <button
+                type="button"
+                class="mood-btn ${active}"
+                data-mood="${mood}">
+                ${mood}
+              </button>
+            `;
+          }
+        ).join("")}
+
+      </div>
+
+
+      <label>
+        How do I feel right now?
+      </label>
+
+      <textarea
+        data-field="feel"
+        placeholder="Write freely..."
+      >${getValue(i, "feel")}</textarea>
+
+    </section>
+
+
+    <section class="card">
+
+      <h3>Gratitude</h3>
+
+      <label>
+        One thing I'm grateful for:
+      </label>
+
+      <textarea
+        data-field="gratitude"
+        placeholder="Something small or meaningful..."
+      >${getValue(i, "gratitude")}</textarea>
+
+    </section>
+
+
+    <section class="card">
+
+      <h3>Self-Care</h3>
+
+      <div class="self-care-grid">
+
+        ${selfCareOptions.map(
+          (option, j) => {
+
+            const selected =
+              (getValue(i, "sc") || "")
+              .split(",")
+              .includes(option);
+
+            return `
+              <label class="self-care">
+
+                <input
+                  type="checkbox"
+                  data-sc="${j}"
+                  ${selected ? "checked" : ""}
+                >
+
+                <span>${option}</span>
+
+              </label>
+            `;
+
+          }
+        ).join("")}
+
+      </div>
+
+    </section>
+
+
+    <section class="card">
+
+      <h3>Evening Reflection</h3>
+
+      <label>
+        What went well today?
+      </label>
+
+      <textarea
+        data-field="okay"
+        placeholder="Even one small thing counts..."
+      >${getValue(i, "okay")}</textarea>
+
+
+      <br><br>
+
+
+      <label>
+        One kind thought for myself:
+      </label>
+
+      <textarea
+        data-field="kind"
+        placeholder="What would I say to a friend?"
+      >${getValue(i, "kind")}</textarea>
+
+    </section>
+
+
+    <section class="card prompt">
+
+      <h3>✨ Today's Prompt</h3>
+
+      <p>${day.extra}</p>
+
+      <textarea
+        data-field="extra"
+        placeholder="Write your thoughts here..."
+      >${getValue(i, "extra")}</textarea>
+
+    </section>
+
+  `;
+
+
+  container.appendChild(page);
+
+
+  page.querySelectorAll(".mood-btn")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        page.querySelectorAll(".mood-btn")
+          .forEach(btn =>
+            btn.classList.remove("active")
+          );
+
+        button.classList.add("active");
+
+        save(
+          i,
+          "mood",
+          button.dataset.mood
+        );
+
+      });
+
+    });
+
+
+  page.querySelectorAll("textarea")
+    .forEach(textarea => {
+
+      textarea.addEventListener("input", () => {
+
+        save(
+          i,
+          textarea.dataset.field,
+          textarea.value
+        );
+
+      });
+
+    });
+
+
+  page.querySelectorAll(
+    'input[type="checkbox"]'
+  ).forEach(checkbox => {
+
+    checkbox.addEventListener("change", () => {
+
+      const selected = [
+        ...page.querySelectorAll(
+          'input[type="checkbox"]:checked'
+        )
+      ].map(
+        item =>
+          selfCareOptions[item.dataset.sc]
+      );
+
+      save(
+        i,
+        "sc",
+        selected.join(",")
+      );
+
+    });
+
+  });
+
+});
+
+
+/* OPEN PLANNER */
+
+document
+  .getElementById("begin-btn")
+  .addEventListener("click", () => {
+
+    document
+      .getElementById("cover")
+      .classList.add("hidden");
+
+    document
+      .getElementById("planner")
+      .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+  });
+
+
+/* DAY BUTTONS */
+
+document
+  .querySelectorAll(".day-tab")
+  .forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+      document
+        .querySelectorAll(".day-tab")
+        .forEach(t =>
+          t.classList.remove("active")
+        );
+
+      tab.classList.add("active");
+
+
+      document
+        .querySelectorAll(".day-page")
+        .forEach(page =>
+          page.classList.remove("active")
+        );
+
+
+      const selected =
+        document.querySelector(
+          `[data-day-page="${tab.dataset.day}"]`
+        );
+
+
+      selected.classList.add("active");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    });
+
+  });
+
+</script>
+
+</body>
+</html>
